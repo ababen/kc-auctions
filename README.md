@@ -2,6 +2,8 @@
 
 The new associateauctions.com, built with [Astro](https://astro.build) as a fast static site. The plan and background research are in `PLAN.md` and `SOLD-DEALS-RESEARCH.md`.
 
+The sister site, Auction Station, now lives in its own repo: [Marketing-Bull/kc-auction-station](https://github.com/Marketing-Bull/kc-auction-station).
+
 ## Run it
 
 ```bash
