@@ -1,0 +1,147 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import AuctionCard from '../../components/AuctionCard.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { pastAuctions } from '../../data/auctions';
+import { site } from '../../data/site';
+
+const commercial = pastAuctions.filter((a) => a.category === 'Commercial' || a.category === 'Development land');
+
+const fits = [
+  'Development land and acreage',
+  'Retail pads and commercial lots',
+  'Owner-user and special-purpose buildings',
+  'Business liquidations with real estate',
+  'Trust, estate and partnership property',
+  'Lender-owned and government surplus property',
+];
+
+const steps = [
+  ['Property review', 'KC looks at the site, zoning, comparable sales and the likely buyer pool, and tells you honestly whether auction or a traditional listing fits better.'],
+  ['Agreement and terms', 'Together you set the auction type (reserve, minimum bid or absolute), deposit, buyer’s premium and closing timeline. These are written down before any marketing starts.'],
+  ['Due diligence package', 'Survey, title commitment, zoning and land-use details, any environmental reports, leases or rent roll, and utility information go into one package so buyers can do their homework before the sale.'],
+  ['Marketing', 'Typically about 30 days of targeted marketing to investors, developers, owner-users and brokers, with signs, flyers, email and online listings, and site visits by appointment.'],
+  ['Qualified bidders', 'Bidders register in advance, accept the published terms and show the required deposit. Serious buyers arrive ready to sign.'],
+  ['Auction day and closing', 'The winning bidder signs the purchase contract and pays the deposit that day. Closing follows on the schedule in the terms, often about 30 days.'],
+];
+
+const compare = [
+  ['Timeline', 'You pick the sale date', 'Open-ended, until a buyer appears'],
+  ['Price discovery', 'Buyers compete in the open on one day', 'Private offers, one at a time'],
+  ['Contingencies', 'Set by the published terms, typically few', 'Negotiated with each buyer'],
+  ['Due diligence', 'Done by bidders before the sale', 'Usually happens after the contract'],
+  ['Best for', 'Unique, hard-to-price or time-sensitive property', 'Property with plenty of close comparables'],
+];
+
+const faqs = [
+  ['What kinds of commercial property do you auction?', 'Development land, commercial lots and retail pads, owner-user buildings, business liquidations with real estate, and trust, estate, lender-owned or government surplus property on the Treasure Coast and in South Florida.'],
+  ['Will I have to accept any price?', 'Only if you choose an absolute auction. With a reserve or minimum-bid auction, you set the lowest price you will accept before the sale. KC will walk you through the trade-offs of each.'],
+  ['Can my broker or a buyer’s broker take part?', 'Yes. Commercial auctions usually invite cooperating brokers, who can register their buyer before a deadline set out in the terms. Any broker compensation is spelled out in writing before the sale.'],
+  ['Can a buyer purchase before auction day?', 'Sometimes. If the terms allow pre-auction offers, you decide whether to accept one. Many sellers prefer to let the auction run so every buyer competes on the same day.'],
+  ['How do bidders show they can close?', 'Each sale publishes its own requirements, typically a cashier’s check deposit to register and a deposit on auction day. Some sales also ask for proof of funds or a lender letter before bidders are approved.'],
+  ['How long does the process take?', 'Most commercial auctions take about 60 days from signing to closing: roughly 30 days of marketing and about 30 days to close after the sale. Larger or more complex property can take longer.'],
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<Layout
+  title="Commercial Real Estate Auctions | Associate Auctions, Treasure Coast FL"
+  description="Sell commercial property, development land or retail lots at auction on Florida’s Treasure Coast. Set the date and terms, and let qualified buyers compete."
+  jsonLd={jsonLd}
+>
+  <section class="page-head">
+    <div class="container">
+      <div class="eyebrow">For commercial sellers</div>
+      <h1>Commercial real estate auctions on the Treasure Coast.</h1>
+      <p class="lead" style="max-width: 760px;">Land, lots and commercial buildings can sit for months on a standing listing. An auction puts a date on the calendar, brings buyers in with their homework done, and lets them compete in the open.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container paths">
+      <div class="panel">
+        <h2 class="h2">What sells well at auction</h2>
+        <ul class="check-list" style="color: var(--body);">{fits.map((f) => <li><Icon name="check" stroke="#0E6B6F" />{f}</li>)}</ul>
+      </div>
+      <div class="dark" style="background: var(--ink);">
+        <h2 class="h2">Who it’s for</h2>
+        <p class="lead" style="font-size: 18px;">Owners who need a firm closing date, trustees and partners who need a sale everyone can see was fair, lenders and agencies with surplus property, and investors who want to move capital on a schedule.</p>
+        <a class="btn btn--gold" href="#analysis">Ask for a free auction analysis <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="eyebrow">How it works</div>
+      <h2 class="h2" style="margin-bottom: 32px;">From first call to closing</h2>
+      <ol class="steps">
+        {steps.map(([t, b], i) => (
+          <li class="step">
+            <div class="num"><b>{String(i + 1).padStart(2, '0')}</b></div>
+            <h3>{t}</h3>
+            <p>{b}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container prose">
+      <h2>Auction or traditional listing?</h2>
+      <p>Neither is right for every property. Here is how they usually compare for commercial real estate.</p>
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 16px; min-width: 520px;">
+          <thead>
+            <tr style="text-align: left; border-bottom: 2px solid var(--line);">
+              <th style="padding: 10px 8px;"></th><th style="padding: 10px 8px;">Auction</th><th style="padding: 10px 8px;">Traditional listing</th>
+            </tr>
+          </thead>
+          <tbody>
+            {compare.map(([k, a, l]) => (
+              <tr style="border-bottom: 1px solid var(--line);">
+                <th scope="row" style="padding: 10px 8px; text-align: left;">{k}</th><td style="padding: 10px 8px;">{a}</td><td style="padding: 10px 8px;">{l}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>KC is both a licensed auctioneer and a licensed real estate broker associate, so he can tell you which route fits your property and handle either one.</p>
+    </div>
+  </section>
+
+  {commercial.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="eyebrow">Track record</div>
+        <h2 class="h2" style="margin-bottom: 24px;">Commercial and land auctions KC has called</h2>
+        <div class="grid-cards">{commercial.map((a) => <AuctionCard auction={a} />)}</div>
+        <p class="muted" style="margin-top: 16px; font-size: 14px;">Past results don’t guarantee future results. Every property and market is different.</p>
+      </div>
+    </section>
+  )}
+
+  <section class="section dark">
+    <div class="container" style="max-width: 900px;">
+      <div class="eyebrow">Questions</div>
+      <h2 class="h2" style="margin-bottom: 32px;">Commercial auctions: FAQ</h2>
+      <div class="stack" style="gap: 12px;">
+        {faqs.map(([q, a]) => (
+          <details style="background: var(--ink-2); border: 1px solid var(--ink-3); border-radius: 16px; padding: 18px 22px;">
+            <summary style="cursor: pointer; font-weight: 700; font-size: 18px;">{q}</summary>
+            <p style="margin-top: 12px; color: #c9d3dd; line-height: 1.6;">{a}</p>
+          </details>
+        ))}
+      </div>
+      <p style="margin-top: 28px; color: #c9d3dd; font-size: 14px; line-height: 1.6;">{site.person}, Florida licensed auctioneer {site.auctioneerLicense} and real estate broker associate {site.brokerLicense}.{site.brokerage && <> Real estate services provided through {site.brokerage}.</>} See <a href="/disclosures/" style="color: var(--gold);">licensing and disclosures</a>.</p>
+    </div>
+  </section>
+
+  <LeadForm />
+</Layout>
