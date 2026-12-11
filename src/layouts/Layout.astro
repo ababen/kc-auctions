@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 import { site } from '../data/site';
 import { Image } from 'astro:assets';
 import seal from '../assets/associate-auctions-seal.png';
@@ -85,6 +86,7 @@ const schemas = [business, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonL
     <link rel="sitemap" href="/sitemap-index.xml" />
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
     <Analytics />
+    <SpeedInsights />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
